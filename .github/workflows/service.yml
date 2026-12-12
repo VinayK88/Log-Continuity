@@ -1,0 +1,28 @@
+name: Service verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-service.txt "httpx>=0.28,<1" coverage
+      - run: python -m pip check
+      - run: python -m coverage run --source=service,forecast -m unittest api_checks test_forecast
+      - run: python -m coverage report -m --fail-under=75
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test container and Postgres history
+        run: |
+          export REVIEW_KEY=$(openssl rand -hex 32)
+          export REVIEW_DB_PASSWORD=$(openssl rand -hex 24)
+          trap 'docker compose down -v' EXIT
+          docker compose up --build --wait --wait-timeout 120
+          python3 compose_check.py

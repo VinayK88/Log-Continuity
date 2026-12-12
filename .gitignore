@@ -9,3 +9,14 @@ __pycache__/
 !preview.svg
 !template.html
 !scenario.svg
+.env
+.env.*
+*.sqlite3*
+.coverage
+!example.json
+!evaluation.json
+!case.json
+!case-result.json
+!case.csv
+!metrics.json
+!case-map.svg

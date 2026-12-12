@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!requirements-service.txt
+!service.py
+!forecast.py
+!analysis_engine.py
+!benchmark.py
+!studio.py
+!log_continuity.py
+!case_study.py
+!visuals.py
+!template.html
+!evaluation.json
+!example.json

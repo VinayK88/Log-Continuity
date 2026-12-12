@@ -1,0 +1,67 @@
+{
+  "policy": {
+    "as_of": "2026-12-01T12:00:00Z"
+  },
+  "results": [
+    {
+      "source": "Identity",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T11:30Z"
+    },
+    {
+      "source": "Identity",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T11:35Z"
+    },
+    {
+      "source": "Identity",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T11:40Z"
+    },
+    {
+      "source": "Cloud-audit",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T11:30Z"
+    },
+    {
+      "source": "Cloud-audit",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T11:35Z"
+    },
+    {
+      "source": "Cloud-audit",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T11:50Z"
+    },
+    {
+      "source": "Cloud-audit",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T11:55Z"
+    },
+    {
+      "source": "Cloud-audit",
+      "cadence_minutes": 5,
+      "timestamp": "2026-12-01T12:00Z"
+    },
+    {
+      "source": "VPN",
+      "cadence_minutes": 10,
+      "timestamp": "2026-12-01T11:30Z"
+    },
+    {
+      "source": "VPN",
+      "cadence_minutes": 10,
+      "timestamp": "2026-12-01T11:40Z"
+    },
+    {
+      "source": "VPN",
+      "cadence_minutes": 10,
+      "timestamp": "2026-12-01T11:50Z"
+    },
+    {
+      "source": "VPN",
+      "cadence_minutes": 10,
+      "timestamp": "2026-12-01T12:00Z"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "target": "Will the next hour include a missed heartbeat?",
+  "cutoff": "2025-04-25",
+  "trained": 479,
+  "excluded": 1,
+  "tested": 120,
+  "base_brier": 0.2543,
+  "model_brier": 0.179,
+  "test_rate": 0.375,
+  "review_budget": 24,
+  "positives_found": 21,
+  "precision": 0.875,
+  "calibration": [
+    {
+      "count": 64,
+      "predicted": 0.1055,
+      "observed": 0.1406
+    },
+    {
+      "count": 32,
+      "predicted": 0.2728,
+      "observed": 0.4688
+    },
+    {
+      "count": 16,
+      "predicted": 0.4822,
+      "observed": 0.8125
+    },
+    {
+      "count": 8,
+      "predicted": 0.673,
+      "observed": 1
+    }
+  ],
+  "model": {
+    "mean": [
+      3.826722338204593,
+      61.71189979123173,
+      50.66179540709812,
+      404.69311064718164
+    ],
+    "scale": [
+      2.517006022949416,
+      34.20282869826439,
+      27.92097448126039,
+      233.1356817632185
+    ],
+    "weights": [
+      -1.5001229436315628,
+      0.7659104277250286,
+      0.7591593130655545,
+      0.354711669566504,
+      0.34474907108692726
+    ],
+    "prevalence": 0.23382045929018788
+  }
+}
