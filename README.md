@@ -6,6 +6,38 @@ Reconstruct blind intervals and measure the effect of ingestion tolerance.
 
 [Dashboard build and tests](https://github.com/VinayK88/Log-Continuity/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Field example · Missing identity telemetry
+
+The SOC sees fewer sign-in alerts before a busy departure period. Did monitoring go quiet or did the identity feed stop arriving?
+
+At noon, **Identity** has missed four five-minute slots since 11:40 UTC. Cloud-audit missed two slots but resumed at 11:50. VPN remained on schedule. The count uses strict deadlines without the scenario dashboard’s two-minute grace.
+
+**Operational decision**  
+The on-call engineer checks the Identity collector and ingestion queue first. Compare upstream and indexed record counts across both gaps. Close only after fresh receipts and a backfill reconciliation, documenting any missing records. A resumed heartbeat alone cannot establish completeness.
+
+**Try the fictional airline case**
+
+```sh
+python3 case_study.py --html > case-report.html
+```
+
+[Input CSV](case.csv) · [Policy and cutoff](case.json) · [Expected evidence](case-result.json) · [Decision test](test_case.py)
+
+<details>
+<summary>Using an operational export</summary>
+
+Export scheduled health events from the SIEM. Map the collector name, expected heartbeat cadence and UTC receipt time. Use health events from the same delivery path as the monitored logs. Do not treat irregular business activity as a heartbeat.
+
+Match the example headers and update the policy cutoff to the export time. Keep sensitive files outside this repository. Run locally with Python 3.11 or later.
+
+```sh
+python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > /path/to/result.json
+```
+
+The sample snapshot is December 1, 2026 at 12:00 UTC. This is a read-only exercise with fictional records. The script does not connect to enterprise systems or apply changes.
+
+</details>
+
 ## Chronological outage replay
 
 Per-source calibration caught **201 of 215 outages** versus **174** with a fixed threshold. False alerts rose from **286 to 309**. F1 increased from **0.516 to 0.554**.

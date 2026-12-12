@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-01T12:00:00+00:00",
+  "metrics": {
+    "Sources": 3,
+    "Missed slots": 6,
+    "Open gaps": 1
+  },
+  "evidence": [
+    {
+      "source": "Identity",
+      "after": "2026-12-01T11:40:00+00:00",
+      "until": "2026-12-01T12:00:00+00:00",
+      "ongoing": true,
+      "missed_slots": 4,
+      "decision": "Check collector"
+    },
+    {
+      "source": "Cloud-audit",
+      "after": "2026-12-01T11:35:00+00:00",
+      "until": "2026-12-01T11:50:00+00:00",
+      "ongoing": false,
+      "missed_slots": 2,
+      "decision": "Verify backfill"
+    }
+  ],
+  "sources": 3,
+  "duplicates": 0,
+  "coverage": {
+    "Cloud-audit": {
+      "received": 5,
+      "missed": 2,
+      "last_seen": "2026-12-01T12:00:00+00:00",
+      "outstanding": 0,
+      "receipt_pct": 71.43
+    },
+    "Identity": {
+      "received": 3,
+      "missed": 4,
+      "last_seen": "2026-12-01T11:40:00+00:00",
+      "outstanding": 4,
+      "receipt_pct": 42.86
+    },
+    "VPN": {
+      "received": 4,
+      "missed": 0,
+      "last_seen": "2026-12-01T12:00:00+00:00",
+      "outstanding": 0,
+      "receipt_pct": 100.0
+    }
+  }
+}
