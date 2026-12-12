@@ -7,3 +7,5 @@ __pycache__/
 *.html
 *.svg
 !preview.svg
+!template.html
+!scenario.svg

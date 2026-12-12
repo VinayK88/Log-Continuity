@@ -1,6 +1,52 @@
 # Log Continuity
 
-Reconstruct missing heartbeat intervals for each security log source.
+Reconstruct blind intervals and measure the effect of ingestion tolerance.
+
+![Silence by source · 24 hours and sensitivity across five settings](scenario.svg)
+
+[Dashboard build and tests](https://github.com/VinayK88/Log-Continuity/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
+
+## How much silence disappears under a more tolerant policy?
+
+Across eight feeds, increasing grace from 2 to 5 minutes changes measured silence from **929 to 680 source-minutes**. The difference is time the policy tolerates. No additional data arrived.
+
+These results come from a seeded synthetic dataset as of December 1, 2026 at noon UTC. The model runs locally with Python 3.11+ and the standard library.
+
+## Explore the scenarios
+
+```sh
+git clone https://github.com/VinayK88/Log-Continuity.git
+cd Log-Continuity
+python3 studio.py > dashboard.html
+```
+
+Open **dashboard.html** in a browser. Select a setting under **Late arrival grace**, filter the table by status, then select **Inspect** for the evidence. Export filtered JSON includes all matching pages. The chart and headline numbers always describe the full scenario.
+
+You can also download **Log-Continuity-demo** from a successful GitHub Actions run while the artifact is available. Extract the archive before opening the dashboard.
+
+### Method and assumptions
+
+Sort unique receipts by source. Silence starts after cadence plus grace and ends at the next receipt or cutoff. Clip intervals to the trailing day, then split them across 24 hourly buckets. Coverage uses observed time since the later of the first receipt and window start. A feed with zero exposure gets no percentage. Unlike the small CLI example below, this measures elapsed silence instead of missed slots.
+
+Top eight sources by silence. Gray means no observation. Shared hours suggest a common issue but do not prove simultaneous outages.
+
+### Reproduce or replace the dataset
+
+```sh
+python3 studio.py --format csv > demo.csv
+python3 studio.py demo.csv --as-of 2026-12-01T12:00:00Z > replay.html
+python3 studio.py --format json > scenarios.json
+python3 figure.py > scenario.svg
+python3 -m unittest discover -v
+```
+
+For a local export, substitute its filename and actual cutoff. The dashboard embeds evidence for all five settings, even when filters hide rows. Keep real reports private. For large inputs, start with a bounded cohort because the browser loads all scenarios into memory.
+
+---
+
+## Single-snapshot CLI
+
+The smaller [sample.csv](sample.csv) below is a separate worked example for checking individual decisions by hand.
 
 ![Missed slots by source. Synthetic data from the included CSV.](preview.svg)
 
@@ -17,11 +63,9 @@ Reconstruct missing heartbeat intervals for each security log source.
 
 The cutoff is inclusive for an outstanding heartbeat. A receipt exactly on time fills its slot.
 
-## Run it locally
+### Run the snapshot report
 
 ```sh
-git clone https://github.com/VinayK88/Log-Continuity.git
-cd Log-Continuity
 python3 log_continuity.py --format html > report.html
 ```
 
@@ -53,7 +97,7 @@ python3 log_continuity.py /path/to/export.csv --as-of 2026-12-01T12:00:00Z --fai
 
 Keep real exports and reports private. HTML contains the evidence even when a row is filtered out. The tool only reads supplied records. Verify findings with the responsible team before acting.
 
-## Reproduce the visual
+### Reproduce the snapshot visual
 
 ```sh
 python3 -m unittest discover -v
