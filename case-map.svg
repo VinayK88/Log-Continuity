@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 336" width="1100" height="336" role="img" aria-labelledby="heading description">
+<title id="heading">Which feed is still silent?</title><desc id="description">Identity missed four scheduled heartbeats. Cloud audit recovered after two missed slots. VPN remained on time.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1100" height="336" rx="20" fill="#f3f7fc"/>
+<rect x="0" y="0" width="1100" height="80" rx="20" fill="#10223c"/>
+<rect x="0" y="56" width="1100" height="24" rx="0" fill="#10223c"/>
+<text x="30" y="50" font-weight="700" font-size="27" fill="#ffffff" text-anchor="start">Which feed is still silent?</text>
+<text x="1070" y="48" font-weight="600" font-size="18" fill="#c5d6ec" text-anchor="end">FICTIONAL CASE   /   UTC</text>
+<text x="255" y="118" font-weight="600" font-size="17" fill="#465f78" text-anchor="middle">11:30</text>
+<text x="348" y="118" font-weight="600" font-size="17" fill="#465f78" text-anchor="middle">11:35</text>
+<text x="441" y="118" font-weight="600" font-size="17" fill="#465f78" text-anchor="middle">11:40</text>
+<text x="534" y="118" font-weight="600" font-size="17" fill="#465f78" text-anchor="middle">11:45</text>
+<text x="627" y="118" font-weight="600" font-size="17" fill="#465f78" text-anchor="middle">11:50</text>
+<text x="720" y="118" font-weight="600" font-size="17" fill="#465f78" text-anchor="middle">11:55</text>
+<text x="813" y="118" font-weight="600" font-size="17" fill="#465f78" text-anchor="middle">12:00</text>
+<text x="31" y="162" font-weight="700" font-size="21" fill="#10223c" text-anchor="start">Identity</text>
+<rect x="213" y="136" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="255" cy="155" r="7" fill="#205ac8"/>
+<rect x="306" y="136" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="348" cy="155" r="7" fill="#205ac8"/>
+<rect x="399" y="136" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="441" cy="155" r="7" fill="#205ac8"/>
+<rect x="492" y="136" width="84" height="38" rx="7" fill="#ffeaed"/>
+<path d="M528 149L540 161" stroke="#b6273a" stroke-width="3"/>
+<path d="M540 149L528 161" stroke="#b6273a" stroke-width="3"/>
+<rect x="585" y="136" width="84" height="38" rx="7" fill="#ffeaed"/>
+<path d="M621 149L633 161" stroke="#b6273a" stroke-width="3"/>
+<path d="M633 149L621 161" stroke="#b6273a" stroke-width="3"/>
+<rect x="678" y="136" width="84" height="38" rx="7" fill="#ffeaed"/>
+<path d="M714 149L726 161" stroke="#b6273a" stroke-width="3"/>
+<path d="M726 149L714 161" stroke="#b6273a" stroke-width="3"/>
+<rect x="771" y="136" width="84" height="38" rx="7" fill="#ffeaed"/>
+<path d="M807 149L819 161" stroke="#b6273a" stroke-width="3"/>
+<path d="M819 149L807 161" stroke="#b6273a" stroke-width="3"/>
+<rect x="881" y="133" width="189" height="44" rx="9" fill="#b6273a"/>
+<text x="975.5" y="162" font-weight="700" font-size="18" fill="#ffffff" text-anchor="middle">4 missing</text>
+<text x="31" y="214" font-weight="700" font-size="21" fill="#10223c" text-anchor="start">Cloud audit</text>
+<rect x="213" y="188" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="255" cy="207" r="7" fill="#205ac8"/>
+<rect x="306" y="188" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="348" cy="207" r="7" fill="#205ac8"/>
+<rect x="399" y="188" width="84" height="38" rx="7" fill="#ffeaed"/>
+<path d="M435 201L447 213" stroke="#b6273a" stroke-width="3"/>
+<path d="M447 201L435 213" stroke="#b6273a" stroke-width="3"/>
+<rect x="492" y="188" width="84" height="38" rx="7" fill="#ffeaed"/>
+<path d="M528 201L540 213" stroke="#b6273a" stroke-width="3"/>
+<path d="M540 201L528 213" stroke="#b6273a" stroke-width="3"/>
+<rect x="585" y="188" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="627" cy="207" r="7" fill="#205ac8"/>
+<rect x="678" y="188" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="720" cy="207" r="7" fill="#205ac8"/>
+<rect x="771" y="188" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="813" cy="207" r="7" fill="#205ac8"/>
+<rect x="881" y="185" width="189" height="44" rx="9" fill="#ffffff"/>
+<text x="975.5" y="214" font-weight="700" font-size="18" fill="#10223c" text-anchor="middle">Recovered</text>
+<text x="31" y="266" font-weight="700" font-size="21" fill="#10223c" text-anchor="start">VPN</text>
+<rect x="213" y="240" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="255" cy="259" r="7" fill="#205ac8"/>
+<rect x="306" y="240" width="84" height="38" rx="7" fill="#e8edf4"/>
+<path d="M341 259L355 259" stroke="#465f78" stroke-width="2"/>
+<rect x="399" y="240" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="441" cy="259" r="7" fill="#205ac8"/>
+<rect x="492" y="240" width="84" height="38" rx="7" fill="#e8edf4"/>
+<path d="M527 259L541 259" stroke="#465f78" stroke-width="2"/>
+<rect x="585" y="240" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="627" cy="259" r="7" fill="#205ac8"/>
+<rect x="678" y="240" width="84" height="38" rx="7" fill="#e8edf4"/>
+<path d="M713 259L727 259" stroke="#465f78" stroke-width="2"/>
+<rect x="771" y="240" width="84" height="38" rx="7" fill="#dbeaff"/>
+<circle cx="813" cy="259" r="7" fill="#205ac8"/>
+<rect x="881" y="237" width="189" height="44" rx="9" fill="#ffffff"/>
+<text x="975.5" y="266" font-weight="700" font-size="18" fill="#10223c" text-anchor="middle">On time</text>
+<text x="30" y="311" font-weight="500" font-size="18" fill="#465f78" text-anchor="start">Dots mark receipts. Crosses mark missed slots. VPN reports every ten minutes.</text>
+</g></svg>

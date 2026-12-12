@@ -1,116 +1,110 @@
 # Log Continuity
 
-Reconstruct blind intervals and measure the effect of ingestion tolerance.
+[![Python checks](https://github.com/VinayK88/Log-Continuity/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/VinayK88/Log-Continuity/actions/workflows/tests.yml) &nbsp; **Python 3.11+** · Standard library · Offline · Read-only
 
-![Silence by source · 24 hours and sensitivity across five settings](scenario.svg)
+Find gaps in security telemetry, distinguish open outages from recovered feeds and test how long to wait before alerting.
 
-[Dashboard build and tests](https://github.com/VinayK88/Log-Continuity/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
+[Quick start](#quick-start) · [Dashboard](#interactive-dashboard) · [Benchmark](#synthetic-benchmark) · [Your data](#use-your-own-data) · [Reference](#technical-reference)
 
-## Field example · Missing identity telemetry
+![Identity missed four scheduled receipts, cloud audit missed two and resumed, and VPN was on time.](case-map.svg)
 
-The SOC sees fewer sign-in alerts before a busy departure period. Did monitoring go quiet or did the identity feed stop arriving?
+**Check the identity collector first.** The last receipt arrived at 11:40 UTC. Cloud audit resumed at 11:50, but two receipts are missing. Reconcile upstream and indexed counts before closing that gap.
 
-At noon, **Identity** has missed four five-minute slots since 11:40 UTC. Cloud-audit missed two slots but resumed at 11:50. VPN remained on schedule. The count uses strict deadlines without the scenario dashboard’s two-minute grace.
+*Fictional airline case · December 1, 2026 at 12:00 UTC* &nbsp; [Input](case.csv) · [Policy](case.json) · [Evidence](case-result.json)
 
-**Operational decision**  
-The on-call engineer checks the Identity collector and ingestion queue first. Compare upstream and indexed record counts across both gaps. Close only after fresh receipts and a backfill reconciliation, documenting any missing records. A resumed heartbeat alone cannot establish completeness.
-
-**Try the fictional airline case**
-
-```sh
-python3 case_study.py --html > case-report.html
-```
-
-[Input CSV](case.csv) · [Policy and cutoff](case.json) · [Expected evidence](case-result.json) · [Decision test](test_case.py)
-
-<details>
-<summary>Using an operational export</summary>
-
-Export scheduled health events from the SIEM. Map the collector name, expected heartbeat cadence and UTC receipt time. Use health events from the same delivery path as the monitored logs. Do not treat irregular business activity as a heartbeat.
-
-Match the example headers and update the policy cutoff to the export time. Keep sensitive files outside this repository. Run locally with Python 3.11 or later.
-
-```sh
-python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > /path/to/result.json
-```
-
-The sample snapshot is December 1, 2026 at 12:00 UTC. This is a read-only exercise with fictional records. The script does not connect to enterprise systems or apply changes.
-
-</details>
-
-## Chronological outage replay
-
-Per-source calibration caught **201 of 215 outages** versus **174** with a fixed threshold. False alerts rose from **286 to 309**. F1 increased from **0.516 to 0.554**.
-
-**Synthetic benchmark** · [Methods](analysis_engine.py) · [Results](metrics.json) · [Verification](test_benchmark.py)
-
-Each of eight feeds contributes 800 intervals. Fit the 99th percentile of excess delay on the first 400 intervals per feed. Freeze it for the next 400, including a 25% increase in background jitter halfway through evaluation. The baseline adds 120 seconds to the cadence. One interval contributes at most one alert. The evidence includes source-level counts and time since the last receipt.
-
-This benchmark uses labeled, completed intervals rather than a live stream. Use a unique integer sequence per source, elapsed seconds and a Boolean outage label. The synthetic calibration period is clean. Real history may contain outages.
-
-<details>
-<summary>Reproduce the comparison or test a different scenario</summary>
-
-Run from the repository root with Python 3.11 or newer.
-
-```sh
-python3 benchmark.py --format input > experiment.json
-python3 benchmark.py experiment.json > evidence.json
-python3 benchmark.py experiment.json --format html > evaluation.html
-python3 -m unittest discover -v
-```
-
-Edit the generated JSON to change assumptions or replace the example records. Open **evaluation.html** to filter the underlying evidence. The GitHub Actions demo archive includes both this report and the original interactive dashboard. Only synthetic inputs belong in public artifacts.
-
-</details>
-
-## How much silence disappears under a more tolerant policy?
-
-Across eight feeds, increasing grace from 2 to 5 minutes changes measured silence from **929 to 680 source-minutes**. The difference is time the policy tolerates. No additional data arrived.
-
-These results come from a seeded synthetic dataset as of December 1, 2026 at noon UTC. The model runs locally with Python 3.11+ and the standard library.
-
-## Explore the scenarios
+## Quick start
 
 ```sh
 git clone https://github.com/VinayK88/Log-Continuity.git
 cd Log-Continuity
+python3 case_study.py --html > case-report.html
 python3 studio.py > dashboard.html
 ```
 
-Open **dashboard.html** in a browser. Select a setting under **Late arrival grace**, filter the table by status, then select **Inspect** for the evidence. Export filtered JSON includes all matching pages. The chart and headline numbers always describe the full scenario.
+Open `case-report.html` to inspect the case above or `dashboard.html` to explore a larger synthetic dataset.
 
-You can also download **Log-Continuity-demo** from a successful GitHub Actions run while the artifact is available. Extract the archive before opening the dashboard.
+**Prefer a ready-made demo?** Open a [successful workflow run](https://github.com/VinayK88/Log-Continuity/actions/workflows/tests.yml), download `Log-Continuity-demo` from **Artifacts** and unzip it. The archive also includes the benchmark report and JSON evidence.
 
-### Method and assumptions
+## Interactive dashboard
 
-Sort unique receipts by source. Silence starts after cadence plus grace and ends at the next receipt or cutoff. Clip intervals to the trailing day, then split them across 24 hourly buckets. Coverage uses observed time since the later of the first receipt and window start. A feed with zero exposure gets no percentage. Unlike the small CLI example below, this measures elapsed silence instead of missed slots.
+Change **Late arrival grace** from 2 to 5 minutes. Across eight feeds, reported silence falls from **929 to 680 source-minutes**. The extra tolerance postpones alerts. It cannot recover missing events.
 
-Top eight sources by silence. Gray means no observation. Shared hours suggest a common issue but do not prove simultaneous outages.
+[![Silence by source · 24 hours and sensitivity across five settings. Synthetic dashboard preview.](scenario.svg)](scenario.svg)
 
-### Reproduce or replace the dataset
+Choose a setting, filter the queue and select **Inspect** to see the evidence. **Export filtered JSON** includes matches from every page. The charts always show the full scenario.
+
+<details>
+<summary>How to read the chart and reproduce the dashboard</summary>
+
+The heatmap groups silent time into hourly buckets over the trailing day. Silence starts after cadence plus grace and stops at the next receipt or cutoff. Coverage starts at the later of the first receipt and the window start. Simultaneous silence on two sources adds two source-minutes per minute.
 
 ```sh
 python3 studio.py --format csv > demo.csv
 python3 studio.py demo.csv --as-of 2026-12-01T12:00:00Z > replay.html
 python3 studio.py --format json > scenarios.json
 python3 figure.py > scenario.svg
-python3 -m unittest discover -v
 ```
 
-For a local export, substitute its filename and actual cutoff. The dashboard embeds evidence for all five settings, even when filters hide rows. Keep real reports private. For large inputs, start with a bounded cohort because the browser loads all scenarios into memory.
+[Scenario model](studio.py) · [Dashboard template](template.html) · [Visual generator](figure.py) · [Scenario tests](test_studio.py)
 
----
+</details>
 
-## Single-snapshot CLI
+## Synthetic benchmark
 
-The smaller [sample.csv](sample.csv) below is a separate worked example for checking individual decisions by hand.
+### Does tuning each feed improve detection?
 
-![Missed slots by source. Synthetic data from the included CSV.](preview.svg)
+| Policy | Outages caught | False alerts | F1 |
+| --- | ---: | ---: | ---: |
+| Fixed 120-second grace | 174 / 215 | 286 | 0.516 |
+| Per-feed 99th percentile | 201 / 215 | 309 | 0.554 |
 
-**Telemetry reliability** · Python 3.11+ · Standard library · Offline
+The calibrated policy catches **27 more outages** at the cost of **23 more false alerts**. Compare that workload with the cost of missing an outage before changing thresholds.
 
-## What the sample reveals
+[Results](metrics.json) · [Algorithm](analysis_engine.py) · [Tests](test_benchmark.py)
+
+<details>
+<summary>Method, assumptions and reproduction steps</summary>
+
+Each of eight feeds has 800 labeled intervals. The first 400 set the 99th percentile of delay beyond cadence. The next 400 test the frozen threshold, with 25% more background jitter halfway through evaluation. Each interval contributes at most one alert.
+
+**Limits**  
+Calibration assumes a clean history. The replay uses completed intervals and cannot measure an ongoing outage. To replace its inputs, supply a unique integer sequence per source, elapsed and cadence seconds, and a Boolean outage label.
+
+```sh
+python3 benchmark.py --format input > experiment.json
+python3 benchmark.py experiment.json > evidence.json
+python3 benchmark.py experiment.json --format html > evaluation.html
+```
+
+Edit `experiment.json` to change the data or assumptions, then rerun the last two commands. Open `evaluation.html` to filter the evidence.
+
+</details>
+
+## Use your own data
+
+Export scheduled health events from the monitored delivery path. Include a source name, a positive integer cadence in minutes and a receipt timestamp. Deduplication occurs per source and timestamp. A source that never appears cannot be evaluated.
+
+```csv
+source,cadence_minutes,heartbeat
+```
+
+Match [case.csv](case.csv) and adapt [case.json](case.json) to your export. Set `as_of` to the snapshot time. Include a UTC offset or `Z` on every timestamp.
+
+```sh
+python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > result.json
+```
+
+> [!IMPORTANT]
+> Keep real exports and generated reports outside public repositories. HTML reports contain the underlying evidence even when rows are hidden. These tools work on local files and do not change live systems.
+
+## Technical reference
+
+<details>
+<summary>Single-snapshot CLI, sample output and exit codes</summary>
+
+The [small sample](sample.csv) is separate from the airline case and the larger dashboard.
+
+![Snapshot report for Log Continuity](preview.svg)
 
 **identity** missed two slots before a receipt at 11:30 UTC and another three by noon. Check the current gap first, then confirm that the recovered interval was backfilled. The repeated 11:30 receipt adds no coverage.
 
@@ -121,45 +115,36 @@ The smaller [sample.csv](sample.csv) below is a separate worked example for chec
 
 The cutoff is inclusive for an outstanding heartbeat. A receipt exactly on time fills its slot.
 
-### Run the snapshot report
+The snapshot and case count missed slots with no grace. An outstanding receipt due exactly at the cutoff counts as missing. Each receipt resets the clock. The receipt percentage can be inflated by retries.
 
 ```sh
 python3 log_continuity.py --format html > report.html
-```
-
-Open `report.html` locally. Search the queue by source, decision or evidence, expand individual findings and open **Full summary** for the underlying metrics. Filtering leaves the chart unchanged so you can compare a subset with the full snapshot.
-
-## How to read the numbers
-
-Normalize offsets, deduplicate receipts and sort per source. The receipt percentage divides unique receipts by receipts plus inferred missed slots. It describes observed cadence, not uptime. Fast retries can inflate it. The chart shows each source’s share of missed slots.
-
-Use scheduled heartbeat records with positive integer cadences. Each receipt resets the schedule. An outstanding heartbeat due exactly at the cutoff counts as missing. There is no grace period. Check ingestion delays before escalating. Coverage starts at the first observed receipt and excludes entirely absent sources.
-
-## Analyze your own export
-
-Match the header in [sample.csv](sample.csv). Every field is required. Use timestamps with UTC offsets or Z and set the cutoff to the time of your export.
-
-```csv
-source,cadence_minutes,heartbeat
-```
-
-```sh
+python3 log_continuity.py --format svg > preview.svg
 python3 log_continuity.py /path/to/export.csv --as-of 2026-12-01T12:00:00Z --fail-on-findings > findings.json
 ```
 
-| Exit | Meaning |
-| --- | --- |
+Replace the example cutoff with your snapshot time. The chart shows up to eight groups. JSON includes the full analysis.
+
+| Exit code | Meaning |
+| ---: | --- |
 | 0 | Completed successfully |
-| 1 | Review items found with `--fail-on-findings` enabled |
+| 1 | Findings present with `--fail-on-findings` enabled |
 | 2 | Invalid input or arguments |
 
-Keep real exports and reports private. HTML contains the evidence even when a row is filtered out. The tool only reads supplied records. Verify findings with the responsible team before acting.
+[CLI source](log_continuity.py) · [Renderer](visuals.py) · [Report tests](test_reports.py)
 
-### Reproduce the snapshot visual
+</details>
+
+<details>
+<summary>Verify the case and run the test suite</summary>
 
 ```sh
+python3 case_study.py | diff - case-result.json
 python3 -m unittest discover -v
-python3 log_continuity.py --format svg > preview.svg
 ```
 
-The [analysis code](log_continuity.py) computes the metrics used by the [renderer](visuals.py). The [report tests](test_reports.py) compare the checked-in chart with fresh output, check threshold behavior and verify that input labels are escaped. The chart displays up to eight groups. JSON includes the complete analysis.
+The [workflow](.github/workflows/tests.yml) runs unit tests on Python 3.11 and 3.13. A separate browser job uses Playwright to test the dashboard and package the demo. Playwright is only needed for browser testing.
+
+[Case runner](case_study.py) · [Decision test](test_case.py) · [Benchmark runner](benchmark.py) · [Browser checks](browser_check.py)
+
+</details>
