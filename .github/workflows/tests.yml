@@ -22,8 +22,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install playwright==1.56.0
+      - run: python benchmark.py --format html > evaluation.html
+      - run: python benchmark.py > evidence.json
       - run: python browser_check.py
       - uses: actions/upload-artifact@v4
         with:
           name: Log-Continuity-demo
-          path: dashboard.html
+          path: |
+            dashboard.html
+            evaluation.html
+            evidence.json

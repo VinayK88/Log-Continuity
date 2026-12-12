@@ -6,6 +6,32 @@ Reconstruct blind intervals and measure the effect of ingestion tolerance.
 
 [Dashboard build and tests](https://github.com/VinayK88/Log-Continuity/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Chronological outage replay
+
+Per-source calibration caught **201 of 215 outages** versus **174** with a fixed threshold. False alerts rose from **286 to 309**. F1 increased from **0.516 to 0.554**.
+
+**Synthetic benchmark** · [Methods](analysis_engine.py) · [Results](metrics.json) · [Verification](test_benchmark.py)
+
+Each of eight feeds contributes 800 intervals. Fit the 99th percentile of excess delay on the first 400 intervals per feed. Freeze it for the next 400, including a 25% increase in background jitter halfway through evaluation. The baseline adds 120 seconds to the cadence. One interval contributes at most one alert. The evidence includes source-level counts and time since the last receipt.
+
+This benchmark uses labeled, completed intervals rather than a live stream. Use a unique integer sequence per source, elapsed seconds and a Boolean outage label. The synthetic calibration period is clean. Real history may contain outages.
+
+<details>
+<summary>Reproduce the comparison or test a different scenario</summary>
+
+Run from the repository root with Python 3.11 or newer.
+
+```sh
+python3 benchmark.py --format input > experiment.json
+python3 benchmark.py experiment.json > evidence.json
+python3 benchmark.py experiment.json --format html > evaluation.html
+python3 -m unittest discover -v
+```
+
+Edit the generated JSON to change assumptions or replace the example records. Open **evaluation.html** to filter the underlying evidence. The GitHub Actions demo archive includes both this report and the original interactive dashboard. Only synthetic inputs belong in public artifacts.
+
+</details>
+
 ## How much silence disappears under a more tolerant policy?
 
 Across eight feeds, increasing grace from 2 to 5 minutes changes measured silence from **929 to 680 source-minutes**. The difference is time the policy tolerates. No additional data arrived.

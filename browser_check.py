@@ -41,6 +41,13 @@ def test_dashboard():
         page.set_viewport_size({"width": 390, "height": 844})
         assert page.evaluate("document.documentElement.scrollWidth <= 390")
         assert not errors, errors
+        page.goto(Path("evaluation.html").resolve().as_uri())
+        assert page.locator("tbody tr").count() > 0
+        page.locator("input").fill("no-match-987654")
+        assert page.locator("tbody tr:visible").count() == 0
+        page.locator("input").fill("")
+        assert page.locator("tbody tr:visible").count() > 0
+        assert not errors, errors
         browser.close()
 
 
