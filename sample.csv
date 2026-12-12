@@ -1,0 +1,7 @@
+source,cadence_minutes,heartbeat
+identity,10,2026-12-01T11:30Z
+identity,10,2026-12-01T11:00Z
+identity,10,2026-12-01T11:30Z
+endpoint,5,2026-12-01T11:55Z
+endpoint,5,2026-12-01T12:00Z
+cloud,15,2026-12-01T11:45Z
